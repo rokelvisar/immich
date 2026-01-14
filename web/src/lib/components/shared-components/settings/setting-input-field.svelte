@@ -21,6 +21,7 @@
     passwordAutocomplete?: AutoFill;
     descriptionSnippet?: Snippet;
     trailingSnippet?: Snippet;
+    list?: string;
   } & (
     | { inputType: SettingInputFieldType.PASSWORD; value: string }
     | { inputType: SettingInputFieldType.NUMBER; value: number | null | undefined }
@@ -46,6 +47,7 @@
     passwordAutocomplete = 'current-password',
     descriptionSnippet,
     trailingSnippet,
+    list,
   }: Props = $props();
 
   let input: HTMLInputElement | undefined = $state();
@@ -123,6 +125,7 @@
           onchange={handleChange}
           {disabled}
           {title}
+          {list}
         />
       {/if}
 
@@ -143,6 +146,7 @@
         onchange={handleChange}
         {disabled}
         {title}
+        {list}
       />
 
       {@render trailingSnippet?.()}
