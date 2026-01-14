@@ -544,6 +544,16 @@ export interface UserPreferences {
   cast: {
     gCastEnabled: boolean;
   };
+  webhooks: [
+    {
+      id: string;
+      url: string;
+      enabled: boolean;
+      icon: string;
+      name: string;
+      description: string;
+    },
+  ];
 }
 
 export type UserMetadataItem<T extends keyof UserMetadata = UserMetadataKey> = {

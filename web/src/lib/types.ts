@@ -40,3 +40,14 @@ export enum OnboardingRole {
   SERVER = 'server',
   USER = 'user',
 }
+
+export interface Webhook {
+  id: string;
+  url: string;
+  enabled: boolean;
+  icon: string;
+  name: string;
+  description: string;
+  includePhotoData: boolean;
+  includeAssetData: boolean;
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { browser } from '$app/environment';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import ActionButton from '$lib/components/ActionButton.svelte';
@@ -18,6 +19,7 @@
   import SetStackPrimaryAsset from '$lib/components/asset-viewer/actions/set-stack-primary-asset.svelte';
   import SetVisibilityAction from '$lib/components/asset-viewer/actions/set-visibility-action.svelte';
   import UnstackAction from '$lib/components/asset-viewer/actions/unstack-action.svelte';
+  import WebhookAction from '$lib/components/asset-viewer/actions/webhook-action.svelte';
   import ButtonContextMenu from '$lib/components/shared-components/context-menu/button-context-menu.svelte';
   import MenuOption from '$lib/components/shared-components/context-menu/menu-option.svelte';
   import { AppRoute } from '$lib/constants';
@@ -27,6 +29,7 @@
   import { photoViewerImgElement } from '$lib/stores/assets-store.svelte';
   import { user } from '$lib/stores/user.store';
   import { photoZoomState } from '$lib/stores/zoom-image.store';
+  import type { Webhook } from '$lib/types';
   import { getAssetJobName, getSharedLink, withoutIcons } from '$lib/utils';
   import type { OnUndoDelete } from '$lib/utils/actions';
   import { canCopyImageToClipboard } from '$lib/utils/asset-utils';
@@ -57,6 +60,7 @@
     mdiUpload,
     mdiVideoOutline,
   } from '@mdi/js';
+  import { onMount } from 'svelte';
   import { t } from 'svelte-i18n';
 
   interface Props {
@@ -74,6 +78,7 @@
     onPlaySlideshow: () => void;
     // onEdit: () => void;
     onClose?: () => void;
+    onWebhookAction?: () => void;
     playOriginalVideo: boolean;
     setPlayOriginalVideo: (value: boolean) => void;
   }
@@ -93,6 +98,7 @@
     onPlaySlideshow,
     onClose,
     // onEdit,
+    onWebhookAction,
     playOriginalVideo = false,
     setPlayOriginalVideo,
   }: Props = $props();
@@ -128,6 +134,21 @@
   //     !(asset.originalPath && asset.originalPath.toLowerCase().endsWith('.svg')) &&
   //     !asset.livePhotoVideoId,
   // );
+
+  let webhooks = $state<Webhook[]>([]);
+
+  onMount(() => {
+    if (browser) {
+      const stored = localStorage.getItem('webhooks');
+      if (stored) {
+        try {
+          webhooks = JSON.parse(stored);
+        } catch (error) {
+          console.error('Failed to parse webhooks from local storage', error);
+        }
+      }
+    }
+  });
 </script>
 
 <CommandPaletteDefaultProvider
@@ -172,6 +193,13 @@
     {/if}
 
     <ActionButton action={SharedLinkDownload} />
+
+    {#each webhooks as webhook (webhook.id)}
+      {#if webhook.enabled}
+        <WebhookAction {asset} {webhook} onAction={onWebhookAction} />
+      {/if}
+    {/each}
+
     <ActionButton action={Info} />
     <ActionButton action={Favorite} />
     <ActionButton action={Unfavorite} />

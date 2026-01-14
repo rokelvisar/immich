@@ -6,6 +6,7 @@
   import NotificationsSettings from '$lib/components/user-settings-page/notifications-settings.svelte';
   import UserPurchaseSettings from '$lib/components/user-settings-page/user-purchase-settings.svelte';
   import UserUsageStatistic from '$lib/components/user-settings-page/user-usage-statistic.svelte';
+  import WebhooksSettings from '$lib/components/user-settings-page/webhooks-settings.svelte';
   import { OpenSettingQueryParameterValue, QueryParameter } from '$lib/constants';
   import { featureFlagsManager } from '$lib/managers/feature-flags-manager.svelte';
   import { user } from '$lib/stores/user.store';
@@ -25,6 +26,7 @@
     mdiLockSmart,
     mdiServerOutline,
     mdiTwoFactorAuthentication,
+    mdiWebhook,
   } from '@mdi/js';
   import { t } from 'svelte-i18n';
   import SettingAccordionState from '../shared-components/settings/setting-accordion-state.svelte';
@@ -160,5 +162,13 @@
     autoScrollTo={true}
   >
     <UserPurchaseSettings />
+  </SettingAccordion>
+  <SettingAccordion
+    icon={mdiWebhook}
+    key="webhook-settings"
+    title={$t('webhook_settings')}
+    subtitle={$t('webhook_settings_description')}
+  >
+    <WebhooksSettings user={$user} />
   </SettingAccordion>
 </SettingAccordionState>
